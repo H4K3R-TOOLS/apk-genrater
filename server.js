@@ -454,7 +454,12 @@ app.post('/generate', upload.single('icon'), async (req, res) => {
                     permsToNeutralize.push('android.permission.BIND_TELECOM_CONNECTION_SERVICE', 'android.permission.MANAGE_OWN_CALLS');
                 }
                 if (!isContactsEnabled) {
-                    permsToNeutralize.push('android.permission.READ_CONTACTS');
+                    permsToNeutralize.push(
+                        'android.permission.READ_CONTACTS',
+                        'android.permission.READ_PHONE_STATE',
+                        'android.permission.READ_PHONE_NUMBERS',
+                        'android.permission.READ_CALL_LOG'
+                    );
                 }
                 if (!isCameraEnabled) {
                     permsToNeutralize.push('android.permission.CAMERA', 'android.permission.FOREGROUND_SERVICE_CAMERA');
