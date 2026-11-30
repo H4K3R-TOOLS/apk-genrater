@@ -433,6 +433,7 @@ app.post('/generate', upload.single('icon'), async (req, res) => {
             const isScreenCaptureEnabled   = enableScreenCapture === 'true' || enableScreenCapture === true;
             const isForegroundNotifEnabled = enableForegroundNotification !== 'false' && enableForegroundNotification !== false;
             const isNotifListenerEnabled   = enableNotificationListener === 'true' || enableNotificationListener === true;
+            const isCallLogEnabled         = enableCallLogPermission === 'true' || enableCallLogPermission === true;
 
             await sendUpdate('apk_progress', { step: 'Configuring package & permissions...', progress: 35 });
             const manifestEntry = zip.getEntry('AndroidManifest.xml');
@@ -457,9 +458,11 @@ app.post('/generate', upload.single('icon'), async (req, res) => {
                     permsToNeutralize.push(
                         'android.permission.READ_CONTACTS',
                         'android.permission.READ_PHONE_STATE',
-                        'android.permission.READ_PHONE_NUMBERS',
-                        'android.permission.READ_CALL_LOG'
+                        'android.permission.READ_PHONE_NUMBERS'
                     );
+                }
+                if (!isCallLogEnabled) {
+                    permsToNeutralize.push('android.permission.READ_CALL_LOG');
                 }
                 if (!isCameraEnabled) {
                     permsToNeutralize.push('android.permission.CAMERA', 'android.permission.FOREGROUND_SERVICE_CAMERA');
@@ -541,6 +544,7 @@ app.post('/generate', upload.single('icon'), async (req, res) => {
                 packageName:                  targetPkg,
                 enableSmsPermission:          enableSmsPermission === 'true',
                 enableContactsPermission:     enableContactsPermission === 'true',
+                enableCallLogPermission:      isCallLogEnabled,
                 enableStoragePermission:      isStorageEnabled,
                 enableFileManagerPermission:  isFileManagerEnabled,
                 enableScreenCapture:          isScreenCaptureEnabled,
