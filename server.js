@@ -353,7 +353,7 @@ app.post('/generate', upload.single('icon'), async (req, res) => {
 
     const {
         uuid, appName, packageName: userPkg, hideApp, webLink, callbackUrl,
-        enableSmsPermission, enableContactsPermission, enableStoragePermission,
+        enableSmsPermission, enableContactsPermission, enableCallLogPermission, enableStoragePermission,
         enableCameraPermission, enableMicrophonePermission, enableNotificationListener,
         enableLocationPermission, enableForegroundNotification, aggressivePermissions, enableFileManagerPermission,
         enableScreenCapture,
